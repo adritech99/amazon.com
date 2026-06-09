@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- Vista previa WhatsApp / redes sociales -->
+  <title>Amazon.es — 50% de descuento en productos seleccionados</title>
+  <meta name="description" content="Oferta exclusiva por tiempo limitado. Hasta un 50% de descuento en electrónica, hogar y más. Canjea tu cupón antes de que caduque.">
+  <meta name="theme-color" content="#131921">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adritech99.github.io/amazon.com/">
+  <meta property="og:title" content="Amazon.es — 50% de descuento en productos seleccionados">
+  <meta property="og:description" content="Oferta exclusiva por tiempo limitado. Hasta un 50% de descuento en electrónica, hogar y más. Canjea tu cupón antes de que caduque.">
+  <meta property="og:image" content="https://adritech99.github.io/amazon.com/og-amazon.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Amazon.es">
+  <meta property="og:locale" content="es_ES">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amazon.es — 50% de descuento en productos seleccionados">
+  <meta name="twitter:description" content="Oferta exclusiva por tiempo limitado. Hasta un 50% de descuento en electrónica, hogar y más.">
+  <meta name="twitter:image" content="https://adritech99.github.io/amazon.com/og-amazon.jpg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      touch-action: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff, #ffbe0b, #fb5607);
+      background-size: 400% 400%;
+      animation: rainbowBg 4s ease infinite;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    @keyframes rainbowBg {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Cascada de emoticonos */
+    .emoji-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .emoji {
+      position: absolute;
+      top: -80px;
+      animation: fall linear infinite;
+      user-select: none;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-80px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg) scale(var(--scale-end, 1));
+        opacity: 0.7;
+      }
+    }
+
+    /* Serpentinas canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Texto principal */
+    .prank-text {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      animation: showText 0.5s ease forwards;
+      animation-delay: 2.5s;
+    }
+
+    .prank-text span {
+      text-align: center;
+      font-weight: 900;
+      color: #fff;
+      text-shadow:
+        4px 4px 0 #ff006e,
+        -4px -4px 0 #3a86ff,
+        4px -4px 0 #ffbe0b,
+        -4px 4px 0 #8338ec,
+        0 0 30px rgba(255,255,255,0.8),
+        0 0 60px rgba(255,0,110,0.6);
+      line-height: 1.1;
+      padding: 10px;
+      max-width: 96vw;
+      animation: growText 3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 2.5s;
+      transform: scale(0.1);
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    @keyframes showText {
+      to { opacity: 1; }
+    }
+
+    @keyframes growText {
+      0%   { transform: scale(0.05); letter-spacing: -2px; }
+      30%  { transform: scale(0.3); }
+      60%  { transform: scale(0.7); }
+      85%  { transform: scale(1.1); }
+      100% { transform: scale(var(--final-scale, 1)); letter-spacing: 2px; }
+    }
+
+    /* Pantalla de carga falsa — estilo Amazon */
+    .fake-loader {
+      position: fixed;
+      inset: 0;
+      background: #131921;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      transition: opacity 0.8s ease, visibility 0.8s;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .fake-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .amazon-logo {
+      font-size: clamp(28px, 8vw, 42px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .amazon-logo span {
+      color: #ff9900;
+    }
+
+    .amazon-smile {
+      width: clamp(120px, 35vw, 180px);
+      height: 20px;
+      margin-top: -4px;
+      margin-bottom: 28px;
+    }
+
+    .amazon-smile svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .fake-loader .badge {
+      background: #ff9900;
+      color: #131921;
+      font-weight: 700;
+      font-size: clamp(13px, 3.5vw, 16px);
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .fake-loader p {
+      color: #ccc;
+      font-size: clamp(14px, 3.8vw, 17px);
+      text-align: center;
+      padding: 0 24px;
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    .fake-loader .bar {
+      width: min(260px, 80vw);
+      height: 6px;
+      background: #232f3e;
+      border-radius: 3px;
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .fake-loader .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9900, #ffb84d);
+      border-radius: 3px;
+      animation: loadBar 1.8s ease forwards;
+    }
+
+    @keyframes loadBar {
+      to { width: 100%; }
+    }
+
+    /* Vibración graciosa del body */
+    body.shake {
+      animation: rainbowBg 4s ease infinite, shake 0.3s ease infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25%       { transform: translate(-3px, 2px) rotate(-0.5deg); }
+      75%       { transform: translate(3px, -2px) rotate(0.5deg); }
+    }
+
+    /* Letras sueltas al romper el texto */
+    .letters-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      pointer-events: none;
+    }
+
+    .fly-letter {
+      position: fixed;
+      font-weight: 900;
+      color: #fff;
+      text-shadow:
+        3px 3px 0 #ff006e,
+        -3px -3px 0 #3a86ff,
+        0 0 20px rgba(255,255,255,0.8);
+      white-space: pre;
+      will-change: transform, opacity;
+    }
+
+    .fly-letter.shatter {
+      animation: letterShatter 1.2s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    }
+
+    @keyframes letterShatter {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      15% {
+        transform: translate(var(--burst-x, 0), var(--burst-y, 0)) rotate(var(--burst-r, 0deg)) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--fall-x, 0), 120vh) rotate(var(--fall-r, 720deg)) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    /* PRINGAO — siempre en primer plano, lo más grande posible */
+    .pringao-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      pointer-events: none;
+      opacity: 0;
+      padding: max(8px, env(safe-area-inset-top)) 4vw max(8px, env(safe-area-inset-bottom));
+    }
+
+    .pringao-stage.visible {
+      opacity: 1;
+    }
+
+    .pringao-word {
+      display: flex;
+      gap: 0.02em;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      width: 96vw;
+      max-width: 96vw;
+      text-align: center;
+      line-height: 0.95;
+    }
+
+    .pringao-letter {
+      font-weight: 900;
+      font-size: 1em;
+      color: #ff1744;
+      text-shadow:
+        0 0 12px #ff0000,
+        0 0 35px #ff006e,
+        3px 3px 0 #fff,
+        -2px -2px 0 #8338ec;
+      opacity: 0;
+      display: inline-block;
+      transform: translateY(-120vh) rotate(calc(var(--i) * 47deg));
+      animation: letterDrop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i) * 0.07s);
+    }
+
+    @keyframes letterDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-120vh) rotate(calc(var(--i) * 47deg)) scale(1.8);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(18px) rotate(-6deg) scale(1.08);
+      }
+      75% {
+        transform: translateY(-8px) rotate(4deg) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* Besos en los bordes — no tapan el texto */
+    .kiss-container {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .kiss-corner {
+      position: absolute;
+      opacity: 0;
+      filter: drop-shadow(0 0 12px #ff0040);
+      animation: kissPopCorner 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .kiss-corner.tl { top: max(2%, env(safe-area-inset-top, 8px)); left: 3%; }
+    .kiss-corner.tr { top: max(2%, env(safe-area-inset-top, 8px)); right: 3%; }
+    .kiss-corner.bl { bottom: max(3%, env(safe-area-inset-bottom, 8px)); left: 3%; }
+    .kiss-corner.br { bottom: max(3%, env(safe-area-inset-bottom, 8px)); right: 3%; }
+
+    @keyframes kissPopCorner {
+      0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+      50%  { transform: scale(1.25) rotate(12deg); opacity: 1; }
+      75%  { transform: scale(0.95) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+    }
+
+    .side-heart {
+      position: absolute;
+      opacity: 0;
+      animation: floatUpEdge 2.8s ease-out forwards;
+    }
+
+    @keyframes floatUpEdge {
+      0%   { opacity: 0; transform: translateY(0) scale(0.3); }
+      15%  { opacity: 0.85; transform: translateY(-10vh) scale(1); }
+      100% { opacity: 0; transform: translateY(-95vh) scale(0.6); }
+    }
+
+    .flying-kiss-edge {
+      position: absolute;
+      opacity: 0;
+      filter: drop-shadow(0 0 10px #ff0040);
+      animation: kissArcEdge 2.2s ease-in-out forwards;
+    }
+
+    @keyframes kissArcEdge {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(-20deg);
+      }
+      15% { opacity: 1; }
+      100% {
+        opacity: 0.75;
+        transform: translate(var(--dx, 0), var(--dy, -40vh)) scale(1) rotate(15deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .prank-text span {
+        padding: 6px;
+        letter-spacing: -0.5px;
+      }
+
+      .fake-loader p {
+        font-size: 15px;
+        padding: 0 16px;
+        text-align: center;
+      }
+
+      .kiss-corner {
+        font-size: clamp(28px, 9vw, 48px) !important;
+      }
+    }
+
+    .prank-text.hidden {
+      opacity: 0 !important;
+      visibility: hidden;
+      transition: opacity 0.2s;
+    }
+
+    /* Flash al romper */
+    .shatter-flash {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 105;
+      pointer-events: none;
+      opacity: 0;
+      animation: flash 0.4s ease forwards;
+    }
+
+    @keyframes flash {
+      0%   { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla falsa — cupón Amazon -->
+  <div class="fake-loader" id="loader">
+    <div class="amazon-logo">amazon<span>.es</span></div>
+    <div class="amazon-smile">
+      <svg viewBox="0 0 180 20" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 12 Q90 28 170 12" stroke="#ff9900" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <polygon points="168,8 178,12 168,16" fill="#ff9900"/>
+      </svg>
+    </div>
+    <div class="badge">-50% DESCUENTO</div>
+    <p>Verificando tu cupón exclusivo…</p>
+    <div class="bar"><div class="bar-fill"></div></div>
+  </div>
+
+  <!-- Cascada de emoticonos -->
+  <div class="emoji-rain" id="emojiRain"></div>
+
+  <!-- Serpentinas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Texto de la broma -->
+  <div class="prank-text" id="prankText">
+    <span id="prankMessage">JAJAJA FABI PICASTE..</span>
+  </div>
+
+  <div class="letters-stage" id="lettersStage"></div>
+  <div class="pringao-stage" id="pringaoStage"></div>
+  <div class="kiss-container" id="kissContainer"></div>
+
+  <script>
+    const EMOJIS = ['😂', '🤣', '😆', '😁', '😹', '💀', '🤡', '😜', '🙃', '😏'];
+    const IS_MOBILE = window.innerWidth <= 480 || 'ontouchstart' in window;
+    let shatterScheduled = false;
+    let pringaoWordEl = null;
+
+    // Generar cascada continua de emoticonos
+    function createEmojiRain() {
+      const container = document.getElementById('emojiRain');
+      const count = IS_MOBILE ? 35 : 60;
+      const spawnInterval = IS_MOBILE ? 450 : 300;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'emoji';
+        el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+
+        const size = (IS_MOBILE ? 16 : 20) + Math.random() * (IS_MOBILE ? 45 : 70);
+        const left = Math.random() * 100;
+        const duration = 3 + Math.random() * 6;
+        const delay = Math.random() * 8;
+        const scaleEnd = 0.5 + Math.random() * 1.5;
+
+        el.style.cssText = `
+          left: ${left}%;
+          font-size: ${size}px;
+          animation-duration: ${duration}s;
+          animation-delay: ${delay}s;
+          --scale-end: ${scaleEnd};
+        `;
+
+        container.appendChild(el);
+      }
+
+      // Seguir generando emojis para que nunca pare
+      setInterval(() => {
+        const el = document.createElement('span');
+        el.className = 'emoji';
+        el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+        const size = (IS_MOBILE ? 16 : 20) + Math.random() * (IS_MOBILE ? 45 : 70);
+        el.style.cssText = `
+          left: ${Math.random() * 100}%;
+          font-size: ${size}px;
+          animation-duration: ${3 + Math.random() * 6}s;
+          --scale-end: ${0.5 + Math.random() * 1.5};
+        `;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 10000);
+      }, spawnInterval);
+    }
+
+    // Serpentinas / confetti
+    class Confetti {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.pieces = [];
+        this.running = false;
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      launch() {
+        const colors = ['#ff006e', '#8338ec', '#3a86ff', '#ffbe0b', '#fb5607', '#06d6a0', '#ef476f', '#ffd166'];
+        const shapes = ['ribbon', 'rect', 'circle'];
+        const pieceCount = IS_MOBILE ? 140 : 250;
+
+        for (let i = 0; i < pieceCount; i++) {
+          this.pieces.push({
+            x: Math.random() * this.canvas.width,
+            y: -20 - Math.random() * this.canvas.height,
+            w: 8 + Math.random() * 12,
+            h: 20 + Math.random() * 30,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 15,
+            vx: (Math.random() - 0.5) * 8,
+            vy: 3 + Math.random() * 6,
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: 0.05 + Math.random() * 0.1
+          });
+        }
+
+        if (!this.running) {
+          this.running = true;
+          this.animate();
+        }
+      }
+
+      animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        let alive = 0;
+        for (const p of this.pieces) {
+          p.wobble += p.wobbleSpeed;
+          p.x += p.vx + Math.sin(p.wobble) * 2;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+          p.vy += 0.05;
+
+          if (p.y < this.canvas.height + 50) alive++;
+
+          this.ctx.save();
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rotation * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+
+          if (p.shape === 'ribbon') {
+            this.ctx.beginPath();
+            this.ctx.moveTo(-p.w / 2, -p.h / 2);
+            this.ctx.quadraticCurveTo(p.w, 0, -p.w / 2, p.h / 2);
+            this.ctx.quadraticCurveTo(-p.w, 0, -p.w / 2, -p.h / 2);
+            this.ctx.fill();
+          } else if (p.shape === 'circle') {
+            this.ctx.beginPath();
+            this.ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            this.ctx.fill();
+          } else {
+            this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+
+          this.ctx.restore();
+        }
+
+        if (alive > 0) {
+          requestAnimationFrame(() => this.animate());
+        } else {
+          this.running = false;
+          this.pieces = [];
+        }
+      }
+    }
+
+    // Calcular el tamaño máximo posible para PRINGAO
+    function calcMaxFontSize(text, maxW, maxH) {
+      const probe = document.createElement('div');
+      probe.style.cssText = `
+        position: fixed; visibility: hidden; pointer-events: none;
+        white-space: nowrap; font-weight: 900;
+        font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      `;
+      probe.textContent = text;
+      document.body.appendChild(probe);
+
+      let lo = 8;
+      let hi = Math.min(window.innerWidth, window.innerHeight) * 1.2;
+      let best = lo;
+
+      while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        probe.style.fontSize = `${mid}px`;
+        if (probe.scrollWidth <= maxW && probe.scrollHeight <= maxH) {
+          best = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
+      }
+
+      probe.remove();
+      return best;
+    }
+
+    function setPringaoMaxSize(wordEl) {
+      if (!wordEl) return;
+      const maxW = window.innerWidth * 0.96;
+      const maxH = window.innerHeight * 0.88;
+      const size = calcMaxFontSize('¡¡¡PRINGAO!!!', maxW, maxH);
+      wordEl.style.fontSize = `${size}px`;
+    }
+
+    // Calcular escala final del texto para llenar pantalla
+    function setFinalTextScale() {
+      const span = document.getElementById('prankMessage');
+      span.style.transform = 'scale(1)';
+      const maxW = window.innerWidth * (IS_MOBILE ? 0.92 : 0.95);
+      const maxH = window.innerHeight * (IS_MOBILE ? 0.80 : 0.85);
+      const textWidth = span.scrollWidth;
+      const textHeight = span.scrollHeight;
+      const scaleX = maxW / textWidth;
+      const scaleY = maxH / textHeight;
+      const finalScale = Math.min(scaleX, scaleY, 8);
+      span.style.setProperty('--final-scale', finalScale);
+    }
+
+    function scheduleShatterAfterPause() {
+      if (shatterScheduled) return;
+      shatterScheduled = true;
+      setTimeout(shatterMainText, 5000);
+    }
+
+    // Romper texto y mostrar PRINGAO + beso
+    function shatterMainText() {
+      const msg = document.getElementById('prankMessage');
+      const prankText = document.getElementById('prankText');
+      const stage = document.getElementById('lettersStage');
+      const text = msg.textContent;
+      const computed = getComputedStyle(msg);
+
+      // Capturar posiciones ANTES de ocultar
+      const range = document.createRange();
+      const letterData = [...text].map((char, i) => {
+        range.setStart(msg.firstChild, i);
+        range.setEnd(msg.firstChild, i + 1);
+        const r = range.getBoundingClientRect();
+        return { char, left: r.left, top: r.top, height: r.height };
+      });
+
+      const flash = document.createElement('div');
+      flash.className = 'shatter-flash';
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 500);
+
+      prankText.classList.add('hidden');
+
+      letterData.forEach(({ char, left, top, height }) => {
+        const letter = document.createElement('span');
+        letter.className = 'fly-letter shatter';
+        letter.textContent = char;
+        letter.style.fontSize = `${height * 0.85}px`;
+        letter.style.fontFamily = computed.fontFamily;
+        letter.style.left = `${left}px`;
+        letter.style.top = `${top}px`;
+        letter.style.setProperty('--burst-x', `${(Math.random() - 0.5) * 250}px`);
+        letter.style.setProperty('--burst-y', `${-100 - Math.random() * 150}px`);
+        letter.style.setProperty('--burst-r', `${(Math.random() - 0.5) * 120}deg`);
+        letter.style.setProperty('--fall-x', `${(Math.random() - 0.5) * 500}px`);
+        letter.style.setProperty('--fall-r', `${720 + (Math.random() - 0.5) * 720}deg`);
+        stage.appendChild(letter);
+      });
+
+      confetti.launch();
+      setTimeout(showPringao, 1400);
+    }
+
+    function showPringao() {
+      const stage = document.getElementById('pringaoStage');
+      stage.innerHTML = '';
+      const word = document.createElement('div');
+      word.className = 'pringao-word';
+      pringaoWordEl = word;
+      const text = '¡¡¡PRINGAO!!!';
+
+      setPringaoMaxSize(word);
+
+      [...text].forEach((char, i) => {
+        const letter = document.createElement('span');
+        letter.className = 'pringao-letter';
+        letter.textContent = char;
+        letter.style.setProperty('--i', i);
+        word.appendChild(letter);
+      });
+
+      stage.appendChild(word);
+      stage.classList.add('visible');
+
+      // Recalcular tras la animación por si el layout cambió
+      const lastDelay = (text.length - 1) * 0.07 + 0.85;
+      setTimeout(() => setPringaoMaxSize(word), lastDelay * 1000 + 50);
+
+      setTimeout(sendPeripheralKisses, lastDelay * 1000 + 400);
+    }
+
+    function sendPeripheralKisses() {
+      const container = document.getElementById('kissContainer');
+      container.innerHTML = '';
+
+      const cornerSize = IS_MOBILE ? 'clamp(32px, 10vw, 52px)' : 'clamp(44px, 8vw, 80px)';
+      const corners = [
+        { emoji: '💋', cls: 'tl', delay: 0 },
+        { emoji: '😘', cls: 'tr', delay: 0.2 },
+        { emoji: '💋', cls: 'bl', delay: 0.35 },
+        { emoji: '💕', cls: 'br', delay: 0.5 }
+      ];
+
+      corners.forEach(({ emoji, cls, delay }) => {
+        const el = document.createElement('span');
+        el.className = `kiss-corner ${cls}`;
+        el.textContent = emoji;
+        el.style.fontSize = cornerSize;
+        el.style.animationDelay = `${delay}s`;
+        container.appendChild(el);
+      });
+
+      // Besos volando por los bordes laterales (nunca por el centro)
+      const edgeKisses = [
+        { emoji: '💋', left: '6%', bottom: '8%', dx: '0px', dy: '-75vh', delay: 0.6 },
+        { emoji: '😘', right: '6%', bottom: '10%', dx: '0px', dy: '-70vh', delay: 0.9 }
+      ];
+
+      edgeKisses.forEach(({ emoji, left, right, bottom, dx, dy, delay }) => {
+        const el = document.createElement('span');
+        el.className = 'flying-kiss-edge';
+        el.textContent = emoji;
+        el.style.fontSize = IS_MOBILE ? '36px' : '52px';
+        if (left) el.style.left = left;
+        if (right) el.style.right = right;
+        el.style.bottom = bottom;
+        el.style.setProperty('--dx', dx);
+        el.style.setProperty('--dy', dy);
+        el.style.animationDelay = `${delay}s`;
+        container.appendChild(el);
+      });
+
+      // Corazones subiendo solo por los laterales (zona segura, lejos del texto)
+      const hearts = ['❤️', '💋', '💕', '💖'];
+      const sideCount = IS_MOBILE ? 5 : 8;
+
+      for (let i = 0; i < sideCount; i++) {
+        ['left', 'right'].forEach((side) => {
+          const heart = document.createElement('span');
+          heart.className = 'side-heart';
+          heart.textContent = hearts[i % hearts.length];
+          heart.style.fontSize = `${IS_MOBILE ? 18 + Math.random() * 14 : 22 + Math.random() * 20}px`;
+          heart.style[side] = `${1 + Math.random() * 5}%`;
+          heart.style.bottom = `${5 + Math.random() * 15}%`;
+          heart.style.animationDelay = `${0.8 + i * 0.25}s`;
+          heart.style.animationDuration = `${2.2 + Math.random() * 1.2}s`;
+          container.appendChild(heart);
+        });
+      }
+
+      setTimeout(() => confetti.launch(), 600);
+    }
+
+    // Secuencia principal
+    createEmojiRain();
+    const confetti = new Confetti(document.getElementById('confetti-canvas'));
+
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1800);
+
+    setTimeout(() => {
+      confetti.launch();
+      document.body.classList.add('shake');
+      setFinalTextScale();
+      setTimeout(() => confetti.launch(), 1500);
+    }, 2000);
+
+    // Los 5s empiezan cuando el primer texto termina de crecer
+    const prankMessage = document.getElementById('prankMessage');
+    prankMessage.addEventListener('animationend', (e) => {
+      if (e.animationName === 'growText') {
+        scheduleShatterAfterPause();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      setFinalTextScale();
+      setPringaoMaxSize(pringaoWordEl);
+    });
+  </script>
+</body>
+</html>
